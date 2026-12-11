@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --bg-primary: #101311;
+    --bg-secondary: #181D19;
+    --bg-card: #202720;
+    --accent-primary: #A5C96B;
+    --accent-secondary: #738C4A;
+    --text-primary: #F3F4EF;
+    --text-secondary: #A3AAA0;
+    --border-hairline: rgba(255, 255, 255, 0.09);
+  }
+
+  html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background-color: #101311;
+  }
+
+  body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    overflow-y: auto;
+    background-color: #101311;
+    color: #F3F4EF;
+    font-family: var(--font-sans);
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes heroDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-drift {
+  animation: heroDrift 26s ease-in-out infinite;
+}
+
+.driving-surface {
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.mobile-hud-root {
+  box-sizing: border-box;
+  --hud-pad-x: clamp(8px, 2.2vw, 18px);
+  --hud-pad-y: clamp(6px, 1.5dvh, 14px);
+  --hud-gap: clamp(5px, 1.2vw, 10px);
+  --hud-btn-size: 44px;
+  --ctrl-pad-w: clamp(48px, 13vw, 66px);
+  --ctrl-pad-h: clamp(48px, 13vw, 66px);
+  --ctrl-wheel-size: clamp(88px, 24vw, 124px);
+  --pedal-gas-w: clamp(52px, 14vw, 76px);
+  --pedal-gas-h: clamp(88px, 15.5dvh, 122px);
+  --pedal-brake-w: clamp(48px, 13vw, 68px);
+  --pedal-brake-h: clamp(46px, 8.5dvh, 70px);
+  --pedal-hbrk-h: 44px;
+  padding-top: max(var(--hud-pad-y), env(safe-area-inset-top));
+  padding-right: max(var(--hud-pad-x), env(safe-area-inset-right));
+  padding-bottom: max(var(--hud-pad-y), env(safe-area-inset-bottom));
+  padding-left: max(var(--hud-pad-x), env(safe-area-inset-left));
+}
+
+.mobile-hud-root *,
+.mobile-hud-root *::before,
+.mobile-hud-root *::after {
+  box-sizing: border-box;
+}
+
+/* Narrow mobile portrait (320px-374px) */
+@media (max-width: 374px) and (orientation: portrait) {
+  .mobile-hud-root {
+    --hud-pad-x: 8px;
+    --hud-pad-y: 8px;
+    --hud-gap: 5px;
+    --ctrl-pad-w: 46px;
+    --ctrl-pad-h: 46px;
+    --ctrl-wheel-size: 86px;
+    --pedal-gas-w: 50px;
+    --pedal-gas-h: 92px;
+    --pedal-brake-w: 46px;
+    --pedal-brake-h: 48px;
+  }
+}
+
+/* Standard & large mobile portrait (375px-639px) */
+@media (min-width: 375px) and (max-width: 639px) and (orientation: portrait) {
+  .mobile-hud-root {
+    --hud-pad-x: 10px;
+    --hud-pad-y: 10px;
+    --hud-gap: 6px;
+    --ctrl-pad-w: 54px;
+    --ctrl-pad-h: 54px;
+    --ctrl-wheel-size: 100px;
+    --pedal-gas-w: 58px;
+    --pedal-gas-h: 106px;
+    --pedal-brake-w: 54px;
+    --pedal-brake-h: 54px;
+  }
+}
+
+/* Short mobile landscape (e.g. 568x320, 667x375, 844x390) */
+@media (max-height: 440px) and (orientation: landscape) {
+  .mobile-hud-root {
+    --hud-pad-x: 10px;
+    --hud-pad-y: 6px;
+    --hud-gap: 6px;
+    --ctrl-pad-w: clamp(46px, 8.2vw, 58px);
+    --ctrl-pad-h: clamp(46px, 14dvh, 54px);
+    --ctrl-wheel-size: clamp(82px, 25dvh, 100px);
+    --pedal-gas-w: clamp(52px, 9.2vw, 64px);
+    --pedal-gas-h: clamp(88px, 27dvh, 102px);
+    --pedal-brake-w: clamp(48px, 8.5vw, 60px);
+    --pedal-brake-h: clamp(44px, 13.5dvh, 50px);
+  }
+}
+
+/* Tablets (720px+ touch viewports) */
+@media (min-width: 720px) and (min-height: 500px) {
+  .mobile-hud-root {
+    --hud-pad-x: 16px;
+    --hud-pad-y: 12px;
+    --hud-gap: 8px;
+    --ctrl-pad-w: 66px;
+    --ctrl-pad-h: 66px;
+    --ctrl-wheel-size: 122px;
+    --pedal-gas-w: 74px;
+    --pedal-gas-h: 120px;
+    --pedal-brake-w: 66px;
+    --pedal-brake-h: 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-drift {
+    animation: none;
+  }
+}
